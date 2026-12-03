@@ -1,0 +1,24 @@
+{
+  "run_id": "run-001",
+  "timestamp": "2026-12-03T12:12:18+07:00",
+  "model": "liquid/lfm-3-1.7b:free",
+  "prompt_version": "v2",
+  "verifier_version": "v0-fallback",
+  "requested_attempts": 15,
+  "min_scored": 100,
+  "max_attempts": 180,
+  "seed": 42,
+  "target_type_mode": "balanced",
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "delay_seconds": 2.0,
+  "output_path": "solution\\data\\raw.jsonl",
+  "attempts_executed": 56,
+  "summary": {
+    "total": 56,
+    "pass": 36,
+    "fail": 0,
+    "error": 20,
+    "scored": 36
+  }
+}
