@@ -6,10 +6,10 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): <!-- TODO: điền -->
+- Lớp: `L3A` / `L3B` <!-- TODO: giữ một -->
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): repo này, xem [README.md](README.md)
+- Task nhóm chọn: Text-to-SQL trên một DB SQLite cửa hàng nhỏ sinh từ seed. Model (qwen2.5:3b qua Ollama) viết một câu `SELECT`; verifier chạy câu đó trên DB hiện ra và 5 DB ẩn, so với đáp án.
 
 ## Thành viên
 
@@ -23,7 +23,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
+|   1 | <!-- TODO --> | <!-- TODO --> | Environment, verifier, dataset, README |
 |   2 |           |      |     |
 |   3 |           |      |     |
 
@@ -33,14 +33,28 @@ Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi ti�
 
 ## HoVaTen-MSSV
 
+<!-- TODO: đổi tiêu đề trên thành họ tên không dấu + MSSV. Nếu nhóm nhiều người, chia lại các ý dưới đây theo người làm. -->
+
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Cả hai phần.
+- Phần 1: [`sqlenv/db.py`](sqlenv/db.py), [`sqlenv/tasks.py`](sqlenv/tasks.py), [`sqlenv/env.py`](sqlenv/env.py), [`sqlenv/verifier.py`](sqlenv/verifier.py), [`check_reference.py`](check_reference.py), [`redteam.py`](redteam.py).
+- Phần 2: [`generate.py`](generate.py), [`filter.py`](filter.py), [`audit.py`](audit.py), thư mục [`data/`](data/).
 
 ### Đóng góp cụ thể
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+- **Task:** 10 mẫu câu hỏi SQL (đếm, lọc + sắp xếp, JOIN 3–4 bảng, GROUP BY/HAVING, anti-join, top-k có tie-break). Mỗi mẫu có hai lời giải độc lập: SQL gold và Python thuần. Hai lời giải khớp nhau trên 6000/6000 DB.
+- **Verifier** kiểm: đúng một câu SELECT/WITH; chạy read-only (authorizer + `query_only`); giới hạn lệnh VM và số dòng; đúng số cột; đúng tập dòng, đúng thứ tự nếu đề yêu cầu; khớp trên DB hiện ra và 5 DB ẩn, mỗi DB chạy hai lần (id gốc và id đánh số ngược).
+- **Thử lừa:** 17 ca. v1 bị lách ở 7 ca: chép cứng đáp án, task có đáp án rỗng, sai thứ tự, thiếu tie-break, hai khối đáp án, `random()` đúng 10/20 lần, và `DELETE` làm hỏng DB khiến lượt đúng sau đó bị FAIL. v1 còn tạo được file ngoài bằng `ATTACH` và bị treo với CTE vô hạn. v2 chặn cả 17 ca. Bộ câu sai held-out: v1 lọt 224/1000, v2 lọt 2/1000. Chi tiết trong README.
+- **Dataset:** sinh 600 lượt (100 task × 6, qwen2.5:3b). 389 lượt PASS, giữ 182 sau khi bỏ 207 lượt trùng. Loại 211 lượt (`sql_error` 145, `wrong_result` 66), có 37 cặp DPO. Audit: 0/182 mẫu giữ bị lệch trên 40 DB mới. Số liệu nằm trong [`data/stats.json`](data/stats.json).
+- **AI coding assistant:** code và README được viết cùng Claude Code (Claude Opus 5.5). <!-- TODO: chỉnh lại cho đúng cách bạn dùng -->
 
 ### Bằng chứng
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+```
+python check_reference.py   # gold vs Python, câu đúng viết khác, câu sai lọt qua
+python redteam.py           # 17 ca thử lừa, v1 vs v2
+python filter.py            # chấm lại data/rollouts.jsonl -> kept / rejected / pairs / stats
+python audit.py             # chạy lại mẫu giữ trên 40 DB mới
+```
+Phần chưa làm: chưa có người chấm tay [`data/audit_sample.md`](data/audit_sample.md).

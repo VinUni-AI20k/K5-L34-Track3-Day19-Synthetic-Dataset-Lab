@@ -1,0 +1,28 @@
+{
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "3.1B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 32768,
+    "embedding_length": 2048,
+    "runner": "ggml"
+  },
+  "ollama_version": "0.40.19",
+  "options": {
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "num_predict": 512,
+    "num_ctx": 4096
+  },
+  "seeds": "0-99",
+  "k": 6,
+  "workers": 3,
+  "started_utc": "2026-12-03T16:18:24+00:00"
+}
