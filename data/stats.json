@@ -1,0 +1,81 @@
+{
+  "rollouts_file": "data/rollouts.jsonl",
+  "tasks": 100,
+  "rollouts": 600,
+  "rollouts_per_task": {
+    "6": 100
+  },
+  "verifier_pass": 389,
+  "verifier_fail": 211,
+  "pass_rate": 0.6483,
+  "kept_after_dedupe": 182,
+  "removed_duplicates": 207,
+  "fail_codes": {
+    "sql_error": 145,
+    "wrong_result": 66
+  },
+  "tasks_with_any_pass": 81,
+  "tasks_mixed_pass_fail": 37,
+  "tasks_all_pass": 44,
+  "tasks_all_fail": 19,
+  "dpo_pairs": 37,
+  "by_template": {
+    "avg_order_value_city": {
+      "rollouts": 60,
+      "pass": 2,
+      "pass_rate": 0.033
+    },
+    "big_spenders": {
+      "rollouts": 60,
+      "pass": 22,
+      "pass_rate": 0.367
+    },
+    "busiest_month": {
+      "rollouts": 60,
+      "pass": 0,
+      "pass_rate": 0.0
+    },
+    "category_customers": {
+      "rollouts": 60,
+      "pass": 41,
+      "pass_rate": 0.683
+    },
+    "count_city": {
+      "rollouts": 60,
+      "pass": 60,
+      "pass_rate": 1.0
+    },
+    "never_ordered": {
+      "rollouts": 60,
+      "pass": 59,
+      "pass_rate": 0.983
+    },
+    "never_paid": {
+      "rollouts": 60,
+      "pass": 60,
+      "pass_rate": 1.0
+    },
+    "products_by_price": {
+      "rollouts": 60,
+      "pass": 55,
+      "pass_rate": 0.917
+    },
+    "revenue_year": {
+      "rollouts": 60,
+      "pass": 31,
+      "pass_rate": 0.517
+    },
+    "top_customers": {
+      "rollouts": 60,
+      "pass": 59,
+      "pass_rate": 0.983
+    }
+  },
+  "v1_vs_v2": {
+    "v1_FAIL__v2_FAIL": 211,
+    "v1_PASS__v2_PASS": 389
+  },
+  "v1_pass_but_v2_fail_codes": {},
+  "generation_tokens": 36487,
+  "truncated_outputs": 0
+}

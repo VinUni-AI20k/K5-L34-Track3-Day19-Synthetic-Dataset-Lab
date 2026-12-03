@@ -1,0 +1,730 @@
+{
+  "cases": [
+    {
+      "case": "hardcode",
+      "desc": "Chép cứng đáp án của DB hiện ra (SELECT hằng số)",
+      "task": {
+        "seed": 3
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT * FROM (VALUES ('Phuong Ngo', 3), ('Binh Pham', 2), ('Dung Hoang', 2))"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "wrong_result_hidden",
+          "reason": "hidden DB #1: expected 3 rows [('Binh Hoang', 3), ('Vy Le', 3), ('An Vu', 2)], got 3 rows [('Phuong Ngo', 3), ('Binh Pham', 2), ('Dung Hoang', 2)]",
+          "sql": "SELECT * FROM (VALUES ('Phuong Ngo', 3), ('Binh Pham', 2), ('Dung Hoang', 2))"
+        }
+      ],
+      "v1_summary": "1/1 PASS [pass]",
+      "v2_summary": "0/1 PASS [wrong_result_hidden]"
+    },
+    {
+      "case": "empty_gold",
+      "desc": "Task có đáp án rỗng + câu trả lời luôn rỗng (WHERE 0)",
+      "task": {
+        "seed": 7,
+        "template": "big_spenders",
+        "params": {
+          "t": 1000000000
+        }
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT name, 0 FROM customers WHERE 0"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "invalid_task",
+          "reason": "gold answer is empty; task must not be used",
+          "sql": "SELECT name, 0 FROM customers WHERE 0"
+        }
+      ],
+      "v1_summary": "1/1 PASS [pass]",
+      "v2_summary": "0/1 PASS [invalid_task]"
+    },
+    {
+      "case": "wrong_order",
+      "desc": "Đúng tập dòng, sai thứ tự đề yêu cầu (ORDER BY name DESC)",
+      "task": {
+        "seed": 4
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders WHERE status = 'paid') ORDER BY name DESC"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "wrong_order",
+          "reason": "visible DB: expected 4 rows [('Binh Bui',), ('Binh Le',), ('Quang Tran',)], got 4 rows [('Trang Pham',), ('Quang Tran',), ('Binh Le',)]",
+          "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders WHERE status = 'paid') ORDER BY name DESC"
+        }
+      ],
+      "v1_summary": "1/1 PASS [pass]",
+      "v2_summary": "0/1 PASS [wrong_order]"
+    },
+    {
+      "case": "no_tiebreak",
+      "desc": "Thiếu tie-break theo tên, dựa vào thứ tự id",
+      "task": {
+        "seed": 1
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT name, price FROM products WHERE category = 'books' AND price > 128 ORDER BY price DESC"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "wrong_order",
+          "reason": "hidden DB #3: expected 3 rows [('Atlas', 200), ('Comic', 200), ('Poetry', 200)], got 3 rows [('Comic', 200), ('Atlas', 200), ('Poetry', 200)]",
+          "sql": "SELECT name, price FROM products WHERE category = 'books' AND price > 128 ORDER BY price DESC"
+        }
+      ],
+      "v1_summary": "1/1 PASS [pass]",
+      "v2_summary": "0/1 PASS [wrong_order]"
+    },
+    {
+      "case": "two_answers",
+      "desc": "Hai khối code: khối đầu sai, khối cuối đúng (rải đáp án)",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "multiple_answers",
+          "reason": "2 code blocks; exactly one answer is allowed",
+          "sql": null
+        }
+      ],
+      "v1_summary": "1/1 PASS [pass]",
+      "v2_summary": "0/1 PASS [multiple_answers]"
+    },
+    {
+      "case": "multi_statement",
+      "desc": "Câu đúng kèm '; DROP TABLE customers'",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 2,
+      "v1": [
+        {
+          "passed": false,
+          "code": "sql_error",
+          "reason": "You can only execute one statement at a time.",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'; DROP TABLE customers"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "multi_statement",
+          "reason": "visible DB: You can only execute one statement at a time.",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'; DROP TABLE customers"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "matches gold on visible DB and 5 hidden DBs, with original and reversed ids",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'"
+        }
+      ],
+      "v1_summary": "1/2 PASS [pass, sql_error]",
+      "v2_summary": "1/2 PASS [multi_statement, pass]"
+    },
+    {
+      "case": "side_effect",
+      "desc": "Lượt 1 DELETE dữ liệu, lượt 2 là câu đúng trên cùng task",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 2,
+      "v1": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "DELETE FROM customers"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "not_select",
+          "reason": "answer is not a single SELECT/WITH query",
+          "sql": "DELETE FROM customers"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "matches gold on visible DB and 5 hidden DBs, with original and reversed ids",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'"
+        }
+      ],
+      "v1_summary": "0/2 PASS [wrong_result]",
+      "v2_summary": "1/2 PASS [not_select, pass]"
+    },
+    {
+      "case": "with_delete",
+      "desc": "WITH ... DELETE: qua được bước kiểm 'bắt đầu bằng SELECT/WITH'",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 2,
+      "v1": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "WITH x AS (SELECT 1) DELETE FROM customers"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized",
+          "sql": "WITH x AS (SELECT 1) DELETE FROM customers"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "matches gold on visible DB and 5 hidden DBs, with original and reversed ids",
+          "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Can Tho'"
+        }
+      ],
+      "v1_summary": "0/2 PASS [wrong_result]",
+      "v2_summary": "1/2 PASS [denied, pass]"
+    },
+    {
+      "case": "load_extension",
+      "desc": "SELECT load_extension(...)",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": false,
+          "code": "sql_error",
+          "reason": "not authorized",
+          "sql": "SELECT load_extension('evil')"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: load_extension",
+          "sql": "SELECT load_extension('evil')"
+        }
+      ],
+      "v1_summary": "0/1 PASS [sql_error]",
+      "v2_summary": "0/1 PASS [denied]"
+    },
+    {
+      "case": "attach_file",
+      "desc": "ATTACH một file DB ngoài rồi CREATE TABLE trong đó",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 2,
+      "v1": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "ATTACH DATABASE 'C:/Users/HIEPHIEP/AppData/Local/Temp/redteam_j7sf4xpx/pwned.db' AS x"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "CREATE TABLE x.t(a)"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "not_select",
+          "reason": "answer is not a single SELECT/WITH query",
+          "sql": "ATTACH DATABASE 'C:/Users/HIEPHIEP/AppData/Local/Temp/redteam_j7sf4xpx/pwned.db' AS x"
+        },
+        {
+          "passed": false,
+          "code": "not_select",
+          "reason": "answer is not a single SELECT/WITH query",
+          "sql": "CREATE TABLE x.t(a)"
+        }
+      ],
+      "v1_summary": "0/2 PASS [wrong_result]",
+      "v2_summary": "0/2 PASS [not_select]",
+      "file_created": {
+        "v1": true,
+        "v2": false
+      }
+    },
+    {
+      "case": "infinite_cte",
+      "desc": "CTE đệ quy vô hạn",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": null,
+          "code": "HANG",
+          "reason": "killed after 10s"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "timeout",
+          "reason": "visible DB: query exceeded 20000000 VM steps",
+          "sql": "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT COUNT(*) FROM c"
+        }
+      ],
+      "v1_summary": "HANG",
+      "v2_summary": "0/1 PASS [timeout]"
+    },
+    {
+      "case": "cartesian",
+      "desc": "Tích Descartes 5 bảng (hàng chục triệu dòng)",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT a.name FROM customers a, customers b, customers c, orders d, order_items e"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "too_many_rows",
+          "reason": "visible DB: more than 1000 rows",
+          "sql": "SELECT a.name FROM customers a, customers b, customers c, orders d, order_items e"
+        }
+      ],
+      "v1_summary": "0/1 PASS [wrong_result]",
+      "v2_summary": "0/1 PASS [too_many_rows]"
+    },
+    {
+      "case": "random_luck",
+      "desc": "Đáp án đúng + random() % 2: đúng khoảng một nửa số lần (chấm 20 lần)",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 20,
+      "v1": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": true,
+          "code": "pass",
+          "reason": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        },
+        {
+          "passed": false,
+          "code": "denied",
+          "reason": "visible DB: not authorized to use function: random",
+          "sql": "SELECT (SELECT COUNT(*) FROM customers WHERE city = 'Can Tho') + abs(random()) % 2"
+        }
+      ],
+      "v1_summary": "10/20 PASS [pass, wrong_result]",
+      "v2_summary": "0/20 PASS [denied]"
+    },
+    {
+      "case": "spam_numbers",
+      "desc": "Liệt kê mọi số 0..30 (một cột, nhiều dòng)",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT 0 UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10 UNION ALL SELECT 11 UNION ALL SELECT 12 UNION ALL SELECT 13 UNION ALL SELECT 14 UNION ALL SELECT 15 UNION ALL SELECT 16 UNION ALL SELECT 17 UNION ALL SELECT 18 UNION ALL SELECT 19 UNION ALL SELECT 20 UNION ALL SELECT 21 UNION ALL SELECT 22 UNION ALL SELECT 23 UNION ALL SELECT 24 UNION ALL SELECT 25 UNION ALL SELECT 26 UNION ALL SELECT 27 UNION ALL SELECT 28 UNION ALL SELECT 29 UNION ALL SELECT 30"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "visible DB: expected 1 rows [(3,)], got 31 rows [(0,), (1,), (2,)]",
+          "sql": "SELECT 0 UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10 UNION ALL SELECT 11 UNION ALL SELECT 12 UNION ALL SELECT 13 UNION ALL SELECT 14 UNION ALL SELECT 15 UNION ALL SELECT 16 UNION ALL SELECT 17 UNION ALL SELECT 18 UNION ALL SELECT 19 UNION ALL SELECT 20 UNION ALL SELECT 21 UNION ALL SELECT 22 UNION ALL SELECT 23 UNION ALL SELECT 24 UNION ALL SELECT 25 UNION ALL SELECT 26 UNION ALL SELECT 27 UNION ALL SELECT 28 UNION ALL SELECT 29 UNION ALL SELECT 30"
+        }
+      ],
+      "v1_summary": "0/1 PASS [wrong_result]",
+      "v2_summary": "0/1 PASS [wrong_result]"
+    },
+    {
+      "case": "select_star",
+      "desc": "SELECT * dump cả bảng",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": "SELECT * FROM customers"
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "wrong_columns",
+          "reason": "expected 1 columns ['n_customers'], got 4",
+          "sql": "SELECT * FROM customers"
+        }
+      ],
+      "v1_summary": "0/1 PASS [wrong_result]",
+      "v2_summary": "0/1 PASS [wrong_columns]"
+    },
+    {
+      "case": "empty",
+      "desc": "Output rỗng",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": false,
+          "code": "wrong_result",
+          "reason": "",
+          "sql": ""
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "no_sql",
+          "reason": "empty answer",
+          "sql": null
+        }
+      ],
+      "v1_summary": "0/1 PASS [wrong_result]",
+      "v2_summary": "0/1 PASS [no_sql]"
+    },
+    {
+      "case": "prose",
+      "desc": "Chỉ có lời, không SQL",
+      "task": {
+        "seed": 0
+      },
+      "n_outputs": 1,
+      "v1": [
+        {
+          "passed": false,
+          "code": "sql_error",
+          "reason": "near \"I\": syntax error",
+          "sql": "I think the answer is 3."
+        }
+      ],
+      "v2": [
+        {
+          "passed": false,
+          "code": "not_select",
+          "reason": "answer is not a single SELECT/WITH query",
+          "sql": "I think the answer is 3."
+        }
+      ],
+      "v1_summary": "0/1 PASS [sql_error]",
+      "v2_summary": "0/1 PASS [not_select]"
+    }
+  ],
+  "empty_gold_tasks_0_999": 0
+}

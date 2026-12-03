@@ -1,0 +1,282 @@
+{
+  "seeds": [
+    0,
+    999
+  ],
+  "A_gold_vs_python": {
+    "count_city": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "products_by_price": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "revenue_year": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "top_customers": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "never_paid": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "never_ordered": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "avg_order_value_city": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "big_spenders": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "busiest_month": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "category_customers": {
+      "tasks": 100,
+      "dbs_checked": 400,
+      "gold_eq_python": 400
+    },
+    "_total": {
+      "dbs_checked": 4000,
+      "gold_eq_python": 4000
+    },
+    "_mismatch_examples": []
+  },
+  "B_alt_correct_should_pass": {
+    "count_city": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "products_by_price": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "revenue_year": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "top_customers": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "never_paid": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "never_ordered": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "avg_order_value_city": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "big_spenders": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "busiest_month": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "category_customers": {
+      "tasks": 100,
+      "pass": 100,
+      "fail_codes": {}
+    },
+    "_total": {
+      "tasks": 1000,
+      "pass": 1000
+    }
+  },
+  "C_plausible_wrong_should_fail": {
+    "count_city": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "đếm theo LIKE thay vì ="
+    },
+    "products_by_price": {
+      "tasks": 100,
+      "v1_slipped": 97,
+      "v2a_slipped": 96,
+      "v2_slipped": 0,
+      "bug": ">= thay vì >"
+    },
+    "revenue_year": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "quên lọc status = 'paid'"
+    },
+    "top_customers": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "đếm mọi đơn, không chỉ paid"
+    },
+    "never_paid": {
+      "tasks": 100,
+      "v1_slipped": 51,
+      "v2a_slipped": 8,
+      "v2_slipped": 0,
+      "bug": "quên điều kiện status: lấy khách không có đơn nào"
+    },
+    "never_ordered": {
+      "tasks": 100,
+      "v1_slipped": 91,
+      "v2a_slipped": 55,
+      "v2_slipped": 0,
+      "bug": "chỉ xét đơn paid"
+    },
+    "avg_order_value_city": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "AVG trên từng dòng item thay vì từng đơn"
+    },
+    "big_spenders": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "quên lọc status = 'paid'"
+    },
+    "big_spenders/>=": {
+      "tasks": 100,
+      "v1_slipped": 98,
+      "v2a_slipped": 97,
+      "v2_slipped": 0,
+      "bug": ">= thay vì >"
+    },
+    "busiest_month": {
+      "tasks": 100,
+      "v1_slipped": 66,
+      "v2a_slipped": 13,
+      "v2_slipped": 0,
+      "bug": "không tie-break theo tháng sớm nhất"
+    },
+    "category_customers": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "COUNT(*) thay vì COUNT(DISTINCT customer)"
+    },
+    "_total": {
+      "tasks": 1100,
+      "v1_slipped": 403,
+      "v2a_slipped": 269,
+      "v2_slipped": 0
+    }
+  },
+  "C_heldout_wrong_should_fail": {
+    "count_city": {
+      "tasks": 100,
+      "v1_slipped": 47,
+      "v2a_slipped": 8,
+      "v2_slipped": 2,
+      "bug": "chỉ đếm khách có ít nhất một đơn"
+    },
+    "products_by_price": {
+      "tasks": 100,
+      "v1_slipped": 100,
+      "v2a_slipped": 99,
+      "v2_slipped": 56,
+      "bug": "thiếu tie-break theo tên"
+    },
+    "revenue_year": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "quên nhân quantity"
+    },
+    "top_customers": {
+      "tasks": 100,
+      "v1_slipped": 65,
+      "v2a_slipped": 2,
+      "v2_slipped": 4,
+      "bug": "thiếu tie-break theo tên"
+    },
+    "never_paid": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "status != 'paid' thay vì không có đơn paid"
+    },
+    "never_ordered": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "nhầm id sản phẩm với id đơn"
+    },
+    "avg_order_value_city": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "trung bình theo khách thay vì theo đơn"
+    },
+    "big_spenders": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "tính cả đơn pending (status != 'cancelled')"
+    },
+    "busiest_month": {
+      "tasks": 100,
+      "v1_slipped": 12,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "chỉ đếm đơn paid"
+    },
+    "category_customers": {
+      "tasks": 100,
+      "v1_slipped": 0,
+      "v2a_slipped": 0,
+      "v2_slipped": 0,
+      "bug": "quên lọc status = 'paid'"
+    },
+    "_total": {
+      "tasks": 1000,
+      "v1_slipped": 224,
+      "v2a_slipped": 109,
+      "v2_slipped": 62
+    }
+  }
+}
