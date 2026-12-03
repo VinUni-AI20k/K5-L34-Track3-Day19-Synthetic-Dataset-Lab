@@ -1,0 +1,14 @@
+{
+  "total": 91,
+  "pass": 50,
+  "fail": 0,
+  "error": 41,
+  "input_file": "data\\raw.jsonl",
+  "outputs": {
+    "PASS": "data\\valid.jsonl",
+    "FAIL": "data\\invalid.jsonl",
+    "ERROR": "data\\errors.jsonl"
+  },
+  "verifier_version": "v1",
+  "created_at": "2026-12-03T05:47:50+00:00"
+}
