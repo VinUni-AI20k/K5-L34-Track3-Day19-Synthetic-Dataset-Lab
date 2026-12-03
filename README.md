@@ -5,6 +5,8 @@
 Đề tài, công cụ, model, ngôn ngữ, cách làm: bạn chọn. Không có starter pack, không có bước bắt buộc.
 Nhóm 1–3 người · 105 phút trong buổi · nộp 12:45–13:00.
 
+**Bài làm nhóm** · [Tìm tuyến giao hàng có chi phí thấp nhất](lab19/README.md).
+
 ![Task, environment, model, verifier, dataset; thử lừa verifier trước](assets/lab19-loop.svg)
 
 ## Hai phần
